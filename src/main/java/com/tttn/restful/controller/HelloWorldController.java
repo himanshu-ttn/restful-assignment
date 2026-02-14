@@ -1,17 +1,26 @@
 package com.tttn.restful.controller;
 
-import org.apache.catalina.User;
-import org.springframework.http.RequestEntity;
-import org.springframework.http.ResponseEntity;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Locale;
 
 @RestController
 public class HelloWorldController {
 
-//ques1: Create a simple REST ful service in Spring Boot which returns the Response "Welcome to spring boot".
-    @GetMapping("/")
-    public String helloWorld(){
-        return "Welcome to spring boot";
+//    for internationalization
+    private MessageSource messageSource;
+
+    HelloWorldController(MessageSource messageSource) {
+        this.messageSource = messageSource;
     }
 
+//    INTERNATIONALIZE
+    @GetMapping("/hello-world")
+    public String helloWorldInternationalize(@RequestParam String username) {
+
+        Locale locale = LocaleContextHolder.getLocale();
+        return messageSource.getMessage("greeting.message",new Object[]{username},locale);
+    }
 }
